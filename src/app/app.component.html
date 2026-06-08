@@ -1,0 +1,59 @@
+<div class="dashboard">
+
+  <div class="glass-card">
+
+    <div class="header">
+      <h1>👨‍💼 Employee Directory</h1>
+      <p>Modern Employee Management Dashboard</p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h2>{{ employees.length }}</h2>
+        <span>Total Employees</span>
+      </div>
+
+      <div class="stat-box">
+        <h2>6</h2>
+        <span>Departments</span>
+      </div>
+
+      <div class="stat-box">
+        <h2>100%</h2>
+        <span>Active</span>
+      </div>
+
+    </div>
+
+    <div *ngIf="employees.length > 0">
+
+      <div class="employee-grid">
+
+        <div class="employee-card" *ngFor="let emp of employees">
+
+          <div class="avatar">
+            {{ emp.name.charAt(0) }}
+          </div>
+
+          <h3>{{ emp.name }}</h3>
+
+          <p>ID : {{ emp.id }}</p>
+
+          <span class="department">
+            {{ emp.department }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="empty-box" *ngIf="employees.length === 0">
+      <h2>🚫 No Employees Available</h2>
+    </div>
+
+  </div>
+
+</div>
